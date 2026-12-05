@@ -1,1 +1,0 @@
-import{gt as e,ut as t}from"./app-D4_Y8zQL.js";var n=e(t(),1);function r(e){let t=n.useRef({});return n.useEffect(()=>{t.current=e}),t.current}export{r as t};

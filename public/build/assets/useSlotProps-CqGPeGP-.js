@@ -1,0 +1,1 @@
+import{a as e,n as t,o as n}from"./useSlot-CYasNS_9.js";import{t as r}from"./useForkRef-D8he5aNS.js";function i(i){let{elementType:a,externalSlotProps:o,ownerState:s,skipResolvingSlotProps:c=!1,...l}=i,u=c?{}:e(o,s),{props:d,internalRef:f}=t({...l,externalSlotProps:u}),p=r(f,u?.ref,i.additionalProps?.ref);return n(a,{...d,ref:p},s)}export{i as t};

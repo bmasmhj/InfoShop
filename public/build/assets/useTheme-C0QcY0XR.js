@@ -1,1 +1,0 @@
-import{gt as e,ut as t}from"./app-D4_Y8zQL.js";import{N as n,h as r,k as i}from"./utils-SCWplMUe.js";var a=e(t(),1);function o(e){return Object.keys(e).length===0}function s(e=null){let t=a.useContext(n);return!t||o(t)?e:t}var c=i();function l(e=c){return s(e)}function u(){let e=l(r);return e.$$material||e}export{l as n,s as r,u as t};

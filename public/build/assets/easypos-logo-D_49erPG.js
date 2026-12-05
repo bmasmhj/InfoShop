@@ -1,0 +1,1 @@
+var e=`/build/assets/easypos-logo-DWbfBb_R.svg`;export{e as t};

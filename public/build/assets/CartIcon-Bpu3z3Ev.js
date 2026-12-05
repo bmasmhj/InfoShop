@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DVpe7PXp.js";import{t}from"./Badge-BJL_TONa.js";import{n}from"./SalesContext-CWp8B9X9.js";import{t as r}from"./ShoppingCart-CKAoqMl7.js";var i=e();function a(){let{cartState:e,cartTotal:a,totalQuantity:o}=n();return(0,i.jsx)(t,{badgeContent:e.length,color:`error`,children:(0,i.jsx)(r,{})})}export{a as default};

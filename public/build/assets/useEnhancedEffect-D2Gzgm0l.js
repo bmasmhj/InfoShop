@@ -1,0 +1,1 @@
+import{l as e}from"./app-CB8wylHT.js";var t=e;export{t};

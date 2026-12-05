@@ -1,1 +1,0 @@
-import{D as e,E as t}from"./utils-SCWplMUe.js";function n(t){return e(`MuiListItemIcon`,t)}var r=t(`MuiListItemIcon`,[`root`,`alignItemsFlexStart`]);export{r as n,n as t};
