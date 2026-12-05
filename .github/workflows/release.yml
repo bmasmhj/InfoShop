@@ -73,7 +73,7 @@ jobs:
       - name: Create release package
         run: |
           VERSION=${{ steps.version.outputs.tag }}
-          zip -r infoshop-${VERSION}.zip . \
+          zip -r easypos-${VERSION}.zip . \
             --exclude "*.git*" \
             --exclude ".github/*" \
             --exclude "node_modules/*" \
@@ -81,8 +81,8 @@ jobs:
             --exclude ".env" \
             --exclude "storage/logs/*.log" \
             --exclude "*.zip"
-          echo "Package created: infoshop-${VERSION}.zip"
-          ls -lh infoshop-${VERSION}.zip
+          echo "Package created: easypos-${VERSION}.zip"
+          ls -lh easypos-${VERSION}.zip
 
       - name: Generate version.json
         run: |
@@ -92,7 +92,7 @@ jobs:
           {
             "version": "${VERSION_NUMBER}",
             "tag": "${VERSION}",
-            "download_url": "https://github.com/${{ github.repository }}/releases/download/${VERSION}/infoshop-${VERSION}.zip",
+            "download_url": "https://github.com/${{ github.repository }}/releases/download/${VERSION}/easypos-${VERSION}.zip",
             "released_at": "$(date -u +%Y-%m-%d)",
             "min_php": "8.2",
             "changelog": "${{ github.event.head_commit.message }}"
@@ -104,9 +104,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.version.outputs.tag }}
-          name: InfoShop ${{ steps.version.outputs.tag }}
+          name: Easy POS ${{ steps.version.outputs.tag }}
           files: |
-            infoshop-${{ steps.version.outputs.tag }}.zip
+            easypos-${{ steps.version.outputs.tag }}.zip
             version.json
           generate_release_notes: true
           draft: false

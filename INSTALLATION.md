@@ -1,6 +1,6 @@
 # Install On cPanel Shared Hosting
 
-To install InfoShop on cPanel shared hosting, upload the release package and follow the installation wizard at `/install`.
+To install Easy POS on cPanel shared hosting, upload the release package and follow the installation wizard at `/install`.
 
 ---
 

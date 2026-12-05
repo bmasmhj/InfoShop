@@ -672,7 +672,7 @@ export default function CartItemModal() {
                                         handleClose();
                                     }}
                                 >
-                                    RETURN
+                                    Return
                                 </Button>
                             </Grid>
                         )}
@@ -687,7 +687,7 @@ export default function CartItemModal() {
                                 type="submit"
                                 color={formState.quantity < 0 ? "error" : "primary"}
                             >
-                                {formState.quantity < 0 ? "RETURN" : "UPDATE"}
+                                {formState.quantity < 0 ? "Return" : "Update"}
                             </Button>
                         </Grid>
                     </Grid>

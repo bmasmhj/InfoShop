@@ -148,7 +148,7 @@ export default function DailyReport({ logs, stores, users }) {
                             fullWidth
                             color="success"
                         >
-                            MANUAL
+                            Manual
                         </Button>
                     </Grid>
 

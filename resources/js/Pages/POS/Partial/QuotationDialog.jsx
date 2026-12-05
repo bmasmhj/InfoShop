@@ -169,7 +169,7 @@ export default function QuotationDialog({
                         type="submit"
                         disabled={loading}
                     >
-                        {loading ? 'Loading...' : 'SAVE'}
+                        {loading ? 'Loading...' : 'Save'}
                     </Button>
                 </DialogActions>
             </Dialog>

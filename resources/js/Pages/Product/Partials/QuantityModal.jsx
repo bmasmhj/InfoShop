@@ -292,7 +292,7 @@ export default function QuantityModal({
                         color={formState.quantity < 0 ? "error" : "primary"}
                         disabled={loading || !isValidQuantity(formState.quantity)}
                     >
-                        {formState.quantity < 0 ? "REMOVE QUANTITY" : "ADD QUANTITY"}
+                        {formState.quantity < 0 ? "Remove Quantity" : "Add Quantity"}
                     </Button>
                     {formState.quantity > 0 && (
                         <Button
@@ -306,7 +306,7 @@ export default function QuantityModal({
                             value={'remove'}
                             disabled={loading || !isValidQuantity(formState.quantity)}
                         >
-                            {'REMOVE QUANTITY'}
+                            {'Remove Quantity'}
                         </Button>
                     )}
                 </DialogActions>

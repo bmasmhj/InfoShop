@@ -93,7 +93,7 @@ const Template = () => {
                         onClick={handleSubmit}
                         fullWidth
                     >
-                        UPDATE
+                        Update
                     </Button>
                 </Grid>
                     <TinyMCEEditor content={templateContent} setContent={setTemplateContent} selectedTemplate={selectedTemplate}/>

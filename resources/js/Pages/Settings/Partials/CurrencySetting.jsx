@@ -178,7 +178,7 @@ export default function CurrencySetting({ handleSubmit, settingFormData, handleC
                             color="success"
                             fullWidth
                         >
-                            UPDATE CURRENCY SETTINGS
+                            Update Currency Settings
                         </Button>
                     </Grid>
 

@@ -278,7 +278,7 @@ export default function AddToPurchase({
                         // onClick={handleClose}
                         disabled={loading}
                     >
-                        ADD TO CART
+                        Add to Cart
                     </Button>
                 </DialogActions>
             </Dialog>

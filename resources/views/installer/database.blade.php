@@ -96,7 +96,7 @@
             <input type="text" x-model="database" required
                 @input="testResult = null"
                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                placeholder="infoshop">
+                placeholder="easypos">
             <p class="mt-1 text-sm text-gray-500">The database must already exist on your MySQL server.</p>
         </div>
 

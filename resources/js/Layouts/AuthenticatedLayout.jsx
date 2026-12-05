@@ -1,3 +1,4 @@
+import Avatar from "@mui/material/Avatar";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import CssBaseline from "@mui/material/CssBaseline";
@@ -12,7 +13,6 @@ import ListItemText from "@mui/material/ListItemText";
 import MenuIcon from "@mui/icons-material/Menu";
 import Toolbar from "@mui/material/Toolbar";
 import Typography from "@mui/material/Typography";
-import Grid from "@mui/material/Grid";
 import { MenuItem } from "@mui/material";
 import React, { useState, useEffect } from "react";
 import { Link, usePage, router } from "@inertiajs/react";
@@ -44,7 +44,7 @@ import PermMediaIcon from '@mui/icons-material/PermMedia';
 import HistoryIcon from '@mui/icons-material/History';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMoneyCheck, faFileInvoice, faBoxesStacked, faPercent } from "@fortawesome/free-solid-svg-icons";
-import infoshopLogo from "@/infoshop.png";
+import easyposLogo from "@/easypos-logo.svg";
 const drawerWidth = 240;
 
 function AuthenticatedLayout({ header, children, ...props }) {
@@ -156,7 +156,7 @@ function AuthenticatedLayout({ header, children, ...props }) {
         <>
             <Toolbar sx={{ display: "flex", justifyContent: "center" }}>
                 <img
-                    src={infoshopLogo}
+                    src={easyposLogo}
                     style={{ objectFit: "contain", height: "100%" }}
                 ></img>
             </Toolbar>
@@ -439,61 +439,111 @@ function AuthenticatedLayout({ header, children, ...props }) {
             <CssBaseline />
             <AppBar
                 position="fixed"
+                elevation={0}
+                color="inherit"
                 sx={{
                     width: { sm: `calc(100% - ${drawerWidth}px)` },
                     ml: { sm: `${drawerWidth}px` },
+                    backgroundColor: "rgba(255, 255, 255, 0.85)",
+                    backdropFilter: "blur(10px)",
+                    borderBottom: "1px solid rgba(15, 23, 42, 0.08)",
+                    color: "text.primary",
                 }}
             >
-                <Toolbar>
+                <Toolbar sx={{ gap: 1.5 }}>
                     <IconButton
                         color="inherit"
                         aria-label="open drawer"
                         edge="start"
                         onClick={handleDrawerToggle}
-                        sx={{ mr: 2, display: { sm: "none" } }}
+                        sx={{ display: { sm: "none" } }}
                     >
-                        <MenuIcon fontSize="large" />
+                        <MenuIcon />
                     </IconButton>
-                    <Grid
-                        container
-                        spacing={2}
-                        sx={{
-                            alignItems: { sm: "center", xs: "start" },
-                            justifyContent: "space-between",
-                            width: "100%",
-                            display: "flex",
-                            flexDirection: { xs: "column", sm: "row" },
-                        }}
-                    >
+
+                    <Box sx={{ minWidth: 0, flexGrow: 1 }}>
                         <Typography
-                            variant="h5"
                             noWrap
-                            component="div"
                             sx={{
-                                textTransform: "capitalize",
-                                fontSize: { xs: "1rem", sm: "1.5rem" },
+                                fontSize: 12,
+                                fontWeight: 500,
+                                color: "text.secondary",
+                                lineHeight: 1.2,
                             }}
                         >
-                            {shop_name} | {pageLabel}
+                            {shop_name}
                         </Typography>
-                        <Tooltip title="Logout" arrow>
-                            <IconButton
-                                color="white"
-                                size="large"
-                                onClick={(e) =>
-                                    router.post(
-                                        document.location.origin + "/logout"
-                                    )
-                                }
-                                sx={{ display: { xs: "none", sm: "block" } }}
+                        <Typography
+                            component="h1"
+                            noWrap
+                            sx={{
+                                textTransform: "capitalize",
+                                fontSize: { xs: "1.05rem", sm: "1.25rem" },
+                                fontWeight: 700,
+                                letterSpacing: "-0.01em",
+                                lineHeight: 1.3,
+                            }}
+                        >
+                            {pageLabel}
+                        </Typography>
+                    </Box>
+
+                    <Box
+                        sx={{
+                            display: { xs: "none", md: "flex" },
+                            alignItems: "center",
+                            gap: 1.25,
+                            pl: 0.75,
+                            pr: 1.5,
+                            py: 0.5,
+                            borderRadius: 999,
+                            border: "1px solid rgba(15, 23, 42, 0.08)",
+                            backgroundColor: "#fff",
+                        }}
+                    >
+                        <Avatar
+                            sx={{
+                                width: 30,
+                                height: 30,
+                                fontSize: 14,
+                                fontWeight: 600,
+                                bgcolor: "primary.main",
+                            }}
+                        >
+                            {(user?.name || "?").charAt(0).toUpperCase()}
+                        </Avatar>
+                        <Box sx={{ lineHeight: 1.15 }}>
+                            <Typography sx={{ fontSize: 13, fontWeight: 600, lineHeight: 1.2 }} noWrap>
+                                {user?.name}
+                            </Typography>
+                            <Typography
+                                sx={{ fontSize: 11, color: "text.secondary", textTransform: "capitalize", lineHeight: 1.2 }}
+                                noWrap
                             >
-                                <LogoutIcon
-                                    fontSize="large"
-                                    sx={{ color: "white" }}
-                                />
-                            </IconButton>
-                        </Tooltip>
-                    </Grid>
+                                {(user?.user_role || "").replace("-", " ")}
+                            </Typography>
+                        </Box>
+                    </Box>
+
+                    <Tooltip title="Logout" arrow>
+                        <IconButton
+                            aria-label="Logout"
+                            onClick={() => router.post(document.location.origin + "/logout")}
+                            sx={{
+                                display: { xs: "none", sm: "inline-flex" },
+                                border: "1px solid rgba(15, 23, 42, 0.08)",
+                                backgroundColor: "#fff",
+                                color: "text.secondary",
+                                "&:hover": {
+                                    color: "error.main",
+                                    borderColor: "error.light",
+                                    backgroundColor: "rgba(211, 47, 47, 0.04)",
+                                },
+                            }}
+                        >
+                            <LogoutIcon fontSize="small" />
+                        </IconButton>
+                    </Tooltip>
                 </Toolbar>
             </AppBar>
 

@@ -253,7 +253,7 @@ export default function InventoryItemDialog({
                         type="submit"
                         disabled={inventoryItemsForm.amount == 0}
                     >
-                        {inventory_item ? "UPDATE" : "ADD"} ITEM
+                        {inventory_item ? "Update" : "Add"} Item
                     </Button>
                 </DialogActions>
             </Dialog>

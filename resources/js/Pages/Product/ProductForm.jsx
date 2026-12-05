@@ -727,7 +727,7 @@ export default function Product({ product, collection, product_code, contacts, p
                                         sx={{ mr: "1rem" }}
                                         onClick={() => window.history.back()}
                                     >
-                                        BACK
+                                        Back
                                     </Button>
                                 </Grid>
                                 <Grid size={{ xs: 6, sm: 2 }}>
@@ -740,7 +740,7 @@ export default function Product({ product, collection, product_code, contacts, p
                                         endIcon={<SaveIcon />}
                                         disabled={loading}
                                     >
-                                        SAVE
+                                        Save
                                     </Button>
                                 </Grid>
                             </Grid>

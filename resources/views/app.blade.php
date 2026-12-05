@@ -4,8 +4,8 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <link rel="icon" type="image/x-icon" href="{{ asset(\App\Models\Setting::where('meta_key', 'app_icon')->value('meta_value') ?? 'infoshop-icon.png') }}">
-        <title inertia>{{ config('app.name', 'InfoShop') }}</title>
+        <link rel="icon" href="{{ asset(\App\Models\Setting::where('meta_key', 'app_icon')->value('meta_value') ?? 'easypos-icon.svg') }}">
+        <title inertia>{{ config('app.name', 'Easy POS') }}</title>
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />

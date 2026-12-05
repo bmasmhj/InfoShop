@@ -6,8 +6,7 @@ import InputLabel from '@/Components/InputLabel';
 import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import { Head, Link, useForm } from '@inertiajs/react';
-import infomaxlogo from '@/Infomax-logo.png';
-import infoshopLogo from '@/infoshop.png';
+import easyposLogo from '@/easypos-logo.svg';
 
 export default function Login({ status, canResetPassword, version }) {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -91,12 +90,11 @@ export default function Login({ status, canResetPassword, version }) {
             </form>
             <div className="divide-y divide-gray-300 divde-solid">
             <div className="text-center py-2"></div>
-            <div className="text-center py-3 text-gray-400 uppercase">info shop version {version} <br></br> Developed by: infomax </div>
+            <div className="text-center py-3 text-gray-400 uppercase">Easy POS version {version} <br></br> by BytePerks </div>
             </div>
 
             <div className='flex justify-center'>
-            <img src={infomaxlogo} alt="" style={{height:'60px', objectFit:'contain'}}/>
-                <img src={infoshopLogo} alt="" style={{height:'60px', objectFit:'contain'}}/>
+                <img src={easyposLogo} alt="Easy POS" style={{height:'60px', objectFit:'contain'}}/>
             </div>
             
         </GuestLayout>

@@ -252,7 +252,13 @@ Route::get('/update', [UpgradeController::class, 'showUploadForm'])->name('uploa
         Artisan::call('event:clear');
         Artisan::call('optimize:clear');
 
-        return 'All caches cleared and configurations updated!';
+        $message = 'All caches cleared and configurations updated!';
+
+        if (request()->ajax() || request()->wantsJson()) {
+            return response()->json(['success' => $message]);
+        }
+
+        return redirect()->back(fallback: '/dashboard')->with('success', $message);
     });
 
     Route::get('/check-update', function () {

@@ -45,12 +45,12 @@ export default function AddPaymentDialog({
             return 'Loading...';
         }
         if (paymentForm.payment_method === 'Cash' || paymentForm.payment_method === 'Cheque') {
-            return paymentForm.amount < 0 ? 'REFUND' : 'PAY';
+            return paymentForm.amount < 0 ? 'Refund' : 'Pay';
         }
         if (paymentForm.payment_method === 'Account Balance') {
-            return paymentForm.amount < 0 ? 'CREDIT' : 'UPDATE BALANCE';
+            return paymentForm.amount < 0 ? 'Credit' : 'Update Balance';
         }
-        return 'ADD PAYMENT'; // Default text
+        return 'Add Payment'; // Default text
     };
 
     const handleClose = () => {
@@ -255,7 +255,7 @@ export default function AddPaymentDialog({
                         color={paymentForm.amount < 0 ? "error" : "primary"}
                         disabled={paymentForm.amount == 0 || (amountLimit !== undefined && paymentForm.amount > amountLimit) || loading}
                     >
-                        {/* {loading ? 'Loading...' : 'ADD PAYMENT'} */}
+                        {/* {loading ? 'Loading...' : 'Add Payment'} */}
                         {getButtonText()}
                     </Button>
 
@@ -270,7 +270,7 @@ export default function AddPaymentDialog({
                             value={'credit'}
                             disabled={paymentForm.amount == 0 || (amountLimit !== undefined && paymentForm.amount > amountLimit) || loading}
                         >
-                            {loading ? 'Loading...' : (paymentForm.payment_method === 'Cash' || paymentForm.payment_method === 'Cheque' ? 'REFUND' : 'CREDIT')}
+                            {loading ? 'Loading...' : (paymentForm.payment_method === 'Cash' || paymentForm.payment_method === 'Cheque' ? 'Refund' : 'Credit')}
                         </Button>
                     )}
                 </DialogActions>

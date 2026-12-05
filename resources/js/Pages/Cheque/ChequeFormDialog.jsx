@@ -270,7 +270,7 @@ export default function ChequeFormDialog({
                         type="submit"
                         disabled={chequeForm.amount == 0}
                     >
-                        {selectedCheque ? "UPDATE CHEQUE" : "ADD CHEQUE"}
+                        {selectedCheque ? "Update Cheque" : "Add Cheque"}
                     </Button>
                 </DialogActions>
             </Dialog>

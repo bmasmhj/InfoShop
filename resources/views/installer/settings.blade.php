@@ -14,7 +14,7 @@
         <input type="hidden" name="app_timezone" id="f_app_timezone">
         <div>
             <label class="block text-sm font-medium text-gray-700 mb-2">Application Name</label>
-            <input type="text" x-model="app_name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="InfoShop">
+            <input type="text" x-model="app_name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Easy POS">
             <p class="mt-1 text-sm text-gray-500">The name of your application</p>
         </div>
 
@@ -100,7 +100,7 @@
 <script>
 function settingsData() {
     return {
-        app_name: 'InfoShop',
+        app_name: 'Easy POS',
         app_url: window.location.origin,
         app_env: 'production',
         app_timezone: 'UTC',
@@ -109,7 +109,7 @@ function settingsData() {
         timezones: @json($timezones),
         
         init() {
-            this.app_name = sessionStorage.getItem('app_name') || 'InfoShop';
+            this.app_name = sessionStorage.getItem('app_name') || 'Easy POS';
             this.app_url = sessionStorage.getItem('app_url') || window.location.origin;
             this.app_env = sessionStorage.getItem('app_env') || 'production';
             this.app_timezone = sessionStorage.getItem('app_timezone') || 'UTC';

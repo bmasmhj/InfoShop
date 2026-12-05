@@ -12,7 +12,8 @@ import {
     Divider,
     Alert,
     Box,
-    IconButton
+    IconButton,
+    Tooltip
 } from "@mui/material";
 import dayjs from "dayjs";
 import { Card, CardContent } from "@/Components/ui/card"
@@ -21,20 +22,32 @@ import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import PaidIcon from "@mui/icons-material/Paid";
 import PaymentsIcon from "@mui/icons-material/Payments";
 import RefreshIcon from "@mui/icons-material/Refresh";
-import BuildIcon from "@mui/icons-material/Build";
 import ShoppingCartCheckoutIcon from '@mui/icons-material/ShoppingCartCheckout';
 import axios, { Axios } from "axios";
 import numeral from "numeral";
+import Swal from "sweetalert2";
 
 import Summaries from "./Partials/Summaries";
 import { SalesChart } from "./Partials/SalesChart";
 import { OverViewCards } from "./Partials/OverViewCards";
 import { DatePicker } from "@mui/x-date-pickers";
 import MUIDatePicker from "@/Components/ui/MUIDatePicker";
-import { DatabaseBackup } from "lucide-react";
 
 export default function Dashboard({ data, logo, version, store_name }) {
     const auth = usePage().props.auth.user;
+    const [clearingCache, setClearingCache] = useState(false);
+
+    const clearCache = async () => {
+        setClearingCache(true);
+        try {
+            const { data } = await axios.get('/clear-cache');
+            Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: data.success ?? 'Cache cleared', showConfirmButton: false, timer: 2500, timerProgressBar: true });
+        } catch (error) {
+            Swal.fire({ toast: true, position: 'bottom-end', icon: 'error', title: 'Could not clear cache', showConfirmButton: false, timer: 3000 });
+        } finally {
+            setClearingCache(false);
+        }
+    };
     const modules = usePage().props.modules;
     const [startDate, setStartDate] = useState(dayjs().format("YYYY-MM-DD"));
     const [endDate, setEndDate] = useState(dayjs().format("YYYY-MM-DD"));
@@ -227,33 +240,36 @@ export default function Dashboard({ data, logo, version, store_name }) {
                 {/* <ContactsList /> */}
             </Grid>
 
-            <Box sx={{ justifyContent: 'center', alignItems: 'center', position: 'fixed', backgroundColor: '#c9c9c9', bottom: '2px', right: '6px', padding: '10px', paddingRight: 2 }}>
-                <Grid container spacing={1} sx={{ alignItems: 'center' }}>
-                    <Grid>
-                        <a href="/clear-cache" title="Refresh cache">
-                            <IconButton>
-                                <RefreshIcon />
-                            </IconButton>
-                        </a>
-                    </Grid>
-                    <Grid>
-                        <a href="/backup-now" title="Backup now" target="_blank">
-                            <IconButton>
-                                <DatabaseBackup />
-                            </IconButton>
-                        </a>
-                    </Grid>
-                    <Grid>
-                        <a href="/maintenance" title="Maintenance">
-                            <IconButton>
-                                <BuildIcon />
-                            </IconButton>
-                        </a>
-                    </Grid>
-                    <Grid>
-                        VERSION {version}
-                    </Grid>
-                </Grid>
+            <Box
+                sx={{
+                    position: 'fixed',
+                    bottom: 16,
+                    right: 16,
+                    zIndex: 10,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 0.5,
+                    pl: 1.5,
+                    pr: 0.5,
+                    py: 0.5,
+                    borderRadius: 999,
+                    backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                    backdropFilter: 'blur(8px)',
+                    border: '1px solid rgba(15, 23, 42, 0.08)',
+                    boxShadow: '0 4px 16px rgba(15, 23, 42, 0.08)',
+                    fontSize: 12,
+                    fontWeight: 500,
+                    color: 'text.secondary',
+                    letterSpacing: 0.2,
+                }}
+            >
+                <Box component="span" sx={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: '#22c55e' }} />
+                <span>v{version}</span>
+                <Tooltip title="Refresh cache">
+                    <IconButton size="small" aria-label="Refresh cache" onClick={clearCache} disabled={clearingCache}>
+                        <RefreshIcon fontSize="small" sx={clearingCache ? { animation: 'spin 0.8s linear infinite', '@keyframes spin': { to: { transform: 'rotate(360deg)' } } } : undefined} />
+                    </IconButton>
+                </Tooltip>
             </Box>
         </AuthenticatedLayout>
     );

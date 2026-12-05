@@ -143,7 +143,7 @@ export default function CartFooter() {
                             size="large"
                             fullWidth
                         >
-                            EMPTY
+                            Empty
                         </Button>
                     </Grid>
                 )}
@@ -246,7 +246,7 @@ export default function CartFooter() {
                             size="large"
                             fullWidth
                         >
-                            PAYMENTS
+                            Payments
                         </Button>
                     </Grid>
                 )}

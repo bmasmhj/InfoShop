@@ -26,7 +26,7 @@ class DatabaseSeeder extends Seeder
 
         // ── Store ────────────────────────────────────────────────────────────
         Store::create([
-            'name'                => 'InfoShop Demo',
+            'name'                => 'Easy POS Demo',
             'address'             => '42 Galle Road, Colombo 03, Sri Lanka',
             'contact_number'      => '0112345678',
             'sale_prefix'         => 'IS',

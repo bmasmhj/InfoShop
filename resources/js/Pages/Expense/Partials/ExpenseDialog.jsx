@@ -222,7 +222,7 @@ export default function ExpenseDialog({
                         type="submit"
                         disabled={expensesForm.amount == 0}
                     >
-                        ADD EXPENSE
+                        Add Expense
                     </Button>
                 </DialogActions>
             </Dialog>

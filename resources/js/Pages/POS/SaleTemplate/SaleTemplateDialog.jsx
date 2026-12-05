@@ -146,7 +146,7 @@ export default function SaleTemplateDialog({open, setOpen}) {
                                 type="submit"
                                 color={'primary'}
                             >
-                                SAVE
+                                Save
                             </Button>
                         </Grid>
                     </Grid>

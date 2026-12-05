@@ -11,8 +11,8 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
             </svg>
         </div>
-        <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome to InfoShop</h2>
-        <p class="text-gray-600">Thank you for choosing InfoShop. Let's get your POS system up and running!</p>
+        <h2 class="text-3xl font-bold text-gray-900 mb-2">Welcome to Easy POS</h2>
+        <p class="text-gray-600">Thank you for choosing Easy POS. Let's get your POS system up and running!</p>
     </div>
 
     <div class="space-y-6 mb-8">

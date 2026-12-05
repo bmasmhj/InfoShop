@@ -89,7 +89,7 @@ const TelegramSetting = ({ handleSubmit, settingFormData, handleChange, setSetti
                                         });
                                     }}
                                 >
-                                    TEST TELEGRAM
+                                    Test Telegram
                                 </Button>
 
                                 <Button
@@ -99,7 +99,7 @@ const TelegramSetting = ({ handleSubmit, settingFormData, handleChange, setSetti
                                     color="success"
                                     fullWidth
                                 >
-                                    UPDATE
+                                    Update
                                 </Button>
                             </Grid>
                         </Paper>

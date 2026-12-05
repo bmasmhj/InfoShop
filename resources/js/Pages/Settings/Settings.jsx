@@ -381,7 +381,7 @@ export default function Setting({ settings }) {
                                         color="success"
                                         fullWidth
                                     >
-                                        UPDATE
+                                        Update
                                     </Button>
                                 </Grid>
                             </Grid>
@@ -531,7 +531,7 @@ export default function Setting({ settings }) {
                                         color="success"
                                         fullWidth
                                     >
-                                        UPDATE
+                                        Update
                                     </Button>
                                 </Grid>
                             </Grid>
@@ -633,7 +633,7 @@ export default function Setting({ settings }) {
                                             size="large"
                                             color="success"
                                         >
-                                            UPDATE OPTIONS
+                                            Update Options
                                         </Button>
                                     </Box>
                                 </Paper>

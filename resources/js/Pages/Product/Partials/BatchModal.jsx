@@ -192,7 +192,7 @@ export default function BatchModal({
                                     setFormState(initialFormState);
                                 }}
                             >
-                                CREATE NEW BATCH
+                                Create New Batch
                             </Button>
                         )}
                     </div>
@@ -419,7 +419,7 @@ export default function BatchModal({
                         onClick={handleBatchSubmit}
                         disabled={loading}
                     >
-                        {isNew ? "SAVE BATCH" : "UPDATE BATCH"}
+                        {isNew ? "Save Batch" : "Update Batch"}
                     </Button>
                 </DialogActions>
             </Dialog>

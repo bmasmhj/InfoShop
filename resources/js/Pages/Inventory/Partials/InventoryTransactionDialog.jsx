@@ -202,7 +202,7 @@ export default function InventoryTransactionDialog({
                             color="success"
                             disabled={inventoryTransactionForm.quantity === 0}
                         >
-                            ADD QUANTITY
+                            Add Quantity
                         </Button>
                     )}
                     <Button
@@ -218,7 +218,7 @@ export default function InventoryTransactionDialog({
                             quantity: -Math.abs(inventoryTransactionForm.quantity)
                         })}
                     >
-                        DEDUCT QUANTITY
+                        Deduct Quantity
                     </Button>
                 </DialogActions>
             </Dialog>

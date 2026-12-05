@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Easy POS">
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="#5576FF"/>
+  <rect x="30" y="22" width="68" height="42" rx="8" fill="#FFFFFF"/>
+  <rect x="39" y="33" width="34" height="7" rx="3.5" fill="#5576FF"/>
+  <rect x="39" y="46" width="22" height="7" rx="3.5" fill="#5576FF" opacity="0.55"/>
+  <rect x="30" y="74" width="16" height="12" rx="3" fill="#FFFFFF"/>
+  <rect x="56" y="74" width="16" height="12" rx="3" fill="#FFFFFF"/>
+  <rect x="82" y="74" width="16" height="12" rx="3" fill="#FFFFFF"/>
+  <rect x="30" y="92" width="16" height="12" rx="3" fill="#FFFFFF"/>
+  <rect x="56" y="92" width="16" height="12" rx="3" fill="#FFFFFF"/>
+  <rect x="82" y="92" width="16" height="12" rx="3" fill="#13191C"/>
+</svg>

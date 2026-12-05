@@ -41,40 +41,84 @@ export default function ProductItem({ product }) {
                 setSelectedCartItem(product);
                 setCartItemModalOpen(true);
             }}
-            sx={{ height: '100%', position: 'relative' }}
-            elevation={1}
+            elevation={0}
+            sx={{
+                height: '100%',
+                containerType: 'inline-size',
+                display: 'flex',
+                flexDirection: 'column',
+                borderRadius: 3,
+                border: '1px solid',
+                borderColor: 'rgba(15, 23, 42, 0.08)',
+                backgroundColor: '#fff',
+                overflow: 'hidden',
+                transition: 'transform 120ms ease, box-shadow 120ms ease, border-color 120ms ease',
+                '&:hover': {
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 6px 18px rgba(15, 23, 42, 0.08)',
+                    borderColor: 'primary.light',
+                },
+                '&:active': { transform: 'scale(0.98)' },
+            }}
         >
-            <CardMedia
-                sx={{ height: {xs:70, sm:100} }}
-                image={image_url ? image_url : productplaceholder}
-                title={name}
-            />
-            <CardContent sx={{ paddingBottom: "10px!important", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
-                <Typography
-                    variant="p"
-                    component="div"
-                    className="text-center"
-                    sx={{ lineHeight: "1.2rem" }}
-                >
-                    {name}
-                    {/* - ({quantity}) */}
-                </Typography>
-            </CardContent>
-            {price > 0 && (
-                <Box
+            <Box sx={{ p: 1, pb: 0 }}>
+                <CardMedia
+                    image={image_url ? image_url : productplaceholder}
+                    title={name}
                     sx={{
-                        position: 'absolute',
-                        top: 0,
-                        right: 0,
-                        backgroundColor: 'rgba(0, 0, 0, 0.6)',
-                        color: 'white',
-                        padding: '2px 8px',
-                        borderRadius: '4px',
+                        aspectRatio: '4 / 3',
+                        borderRadius: 2,
+                        backgroundColor: '#f1f5f9',
+                        backgroundSize: image_url ? 'cover' : '45%',
+                    }}
+                />
+            </Box>
+            <CardContent
+                sx={{
+                    flexGrow: 1,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 0.5,
+                    px: 1,
+                    pt: 1,
+                    pb: '10px !important',
+                }}
+            >
+                <Typography
+                    component="div"
+                    title={name}
+                    sx={{
+                        fontSize: 'clamp(12px, 11cqi, 14px)',
+                        fontWeight: 500,
+                        lineHeight: 1.3,
+                        color: 'text.primary',
+                        display: '-webkit-box',
+                        WebkitLineClamp: 2,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                        wordBreak: 'break-word',
                     }}
                 >
-                    {formatCurrency(price, false)}
-                </Box>
-            )}
+                    {name}
+                </Typography>
+                {price > 0 && (
+                    <Typography
+                        component="div"
+                        sx={{
+                            mt: 'auto',
+                            fontSize: 'clamp(11px, 12cqi, 15px)',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            fontWeight: 700,
+                            color: 'primary.main',
+                            fontVariantNumeric: 'tabular-nums',
+                        }}
+                    >
+                        {formatCurrency(price, false)}
+                    </Typography>
+                )}
+            </CardContent>
         </Card>
     );
 }

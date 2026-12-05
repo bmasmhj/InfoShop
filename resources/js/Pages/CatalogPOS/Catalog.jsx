@@ -256,7 +256,7 @@ const Cart = ({ cartState, contact_id, useCart }) => {
                         endIcon={<Banknote />}
                         onClick={() => setPaymentsModalOpen(true)}
                     >
-                        PAYMENTS
+                        Payments
                     </Button>
                 </div>
             </LocalizationProvider>

@@ -144,7 +144,7 @@ const Inventory = ({ inventory_items, stores }) => {
                             setInventoryItemModalOpen(true);
                         }}
                     >
-                        ADD INVENTORY ITEM
+                        Add Inventory Item
                     </Button>
                 </Grid>
                 <Grid size={{ xs: 12, sm: 2 }}>
@@ -157,7 +157,7 @@ const Inventory = ({ inventory_items, stores }) => {
                         color="success"
                         onClick={() => { router.get('/inventory-purchase') }}
                     >
-                        PURCHASE
+                        Purchase
                     </Button>
                 </Grid>
                 <Grid size={{ xs: 8, sm: 2 }}>
@@ -170,7 +170,7 @@ const Inventory = ({ inventory_items, stores }) => {
                         color="primary"
                         onClick={() => { router.get('/inventory-logs') }}
                     >
-                        LOGS
+                        Logs
                     </Button>
                 </Grid>
             </Grid>

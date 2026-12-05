@@ -245,7 +245,7 @@ export default function DailyCashDialog({
                             !formState.transaction_type || loading
                         }
                     >
-                        {loading ? 'Loading...' : 'SAVE'}
+                        {loading ? 'Loading...' : 'Save'}
 
                     </Button>
                 </DialogActions>

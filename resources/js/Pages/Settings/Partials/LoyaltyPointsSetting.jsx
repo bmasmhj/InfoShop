@@ -97,7 +97,7 @@ const LoyaltyPointsSetting = ({ handleSubmit, settingFormData, handleChange, set
                                     color="success"
                                     fullWidth
                                 >
-                                    UPDATE
+                                    Update
                                 </Button>
                             </Grid>
                         </Paper>

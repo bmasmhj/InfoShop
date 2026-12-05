@@ -171,7 +171,7 @@ const InventoryPurchase = ({ inventory_items, stores }) => {
                             setInventoryItemModalOpen(true);
                         }}
                     >
-                        NEW INVENTORY ITEM
+                        New Inventory Item
                     </Button>
                 </Grid>
             </Grid>
@@ -282,7 +282,7 @@ const InventoryPurchase = ({ inventory_items, stores }) => {
                                         onClick={() => router.get('/inventory')}
                                         sx={{ mr: 2 }}
                                     >
-                                        CANCEL
+                                        Cancel
                                     </Button>
                                     <Button
                                         variant="contained"

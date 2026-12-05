@@ -370,7 +370,7 @@ export default function PaymentsCheckoutDialog({
                                         onClick={() => addPayment('Cash')}
                                         color="success"
                                     >
-                                        CASH
+                                        Cash
                                     </Button>
                                 </Grid>
                                 {selectedContact?.id !== 1 && (
@@ -384,7 +384,7 @@ export default function PaymentsCheckoutDialog({
                                             onClick={() => addPayment('Credit')}
                                             color="error"
                                         >
-                                            CREDIT
+                                            Credit
                                         </Button>
                                     </Grid>
                                 )}
@@ -397,7 +397,7 @@ export default function PaymentsCheckoutDialog({
                                         startIcon={<CreditCardIcon />}
                                         onClick={() => addPayment('Cheque')}
                                     >
-                                        CHEQUE
+                                        Cheque
                                     </Button>
                                 </Grid>
                                 <Grid size={{xs:6,sm:4}}>
@@ -409,7 +409,7 @@ export default function PaymentsCheckoutDialog({
                                         startIcon={<FontAwesomeIcon icon={faCreditCard} size={"2xl"} />}
                                         onClick={() => addPayment('Card')}
                                     >
-                                        CARD
+                                        Card
                                     </Button>
                                 </Grid>
                             </Grid>
@@ -477,7 +477,7 @@ export default function PaymentsCheckoutDialog({
                         type="submit"
                         disabled={amountReceived - ((cartTotal - discount) + recalculatedCharges) < 0 || loading || amountReceived > ((cartTotal - discount) + recalculatedCharges)}
                     >
-                        {loading ? 'Loading...' : 'PAY'}
+                        {loading ? 'Loading...' : 'Pay'}
                     </Button>
                 </DialogActions>
             </Dialog>

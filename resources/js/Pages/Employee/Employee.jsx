@@ -284,7 +284,7 @@ export default function Employee({ employees, stores, }) {
                         fullWidth
                         color="success"
                     >
-                        ADD EMPLOYEE
+                        Add Employee
                     </Button>
                 </Grid>
             </Grid>

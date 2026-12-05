@@ -204,7 +204,7 @@ class InstallerService
     {
         $envPath    = base_path('.env');
         $envContent = File::exists($envPath) ? File::get($envPath) : '';
-        $envContent = $this->setEnvValue($envContent, 'APP_NAME',     $data['app_name']     ?? 'InfoShop');
+        $envContent = $this->setEnvValue($envContent, 'APP_NAME',     $data['app_name']     ?? 'Easy POS');
         $envContent = $this->setEnvValue($envContent, 'APP_URL',      $data['app_url']      ?? 'http://localhost');
         $envContent = $this->setEnvValue($envContent, 'APP_TIMEZONE', $data['app_timezone'] ?? 'UTC');
         File::put($envPath, $envContent);

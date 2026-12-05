@@ -152,7 +152,7 @@ const MiscSetting = ({ handleSubmit, settingFormData, handleChange, setSettingFo
                             color="success"
                             fullWidth
                         >
-                            UPDATE
+                            Update
                         </Button>
                     </Grid>
                 </Grid>

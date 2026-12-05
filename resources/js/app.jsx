@@ -7,8 +7,10 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { PurchaseProvider } from './Context/PurchaseContext';
 import { SharedProvider } from './Context/SharedContext';
 import { useCurrencyStore } from './stores/currencyStore';
+import { ThemeProvider } from '@mui/material/styles';
+import theme from './theme';
 
-const appName = import.meta.env.VITE_APP_NAME || 'InfoShop';
+const appName = import.meta.env.VITE_APP_NAME || 'Easy POS';
 
 import { InertiaProgress } from '@inertiajs/progress';
 
@@ -52,11 +54,13 @@ createInertiaApp({
         });
 
         root.render(
-            <PurchaseProvider>
-                <SharedProvider>
-                    <App {...props} />
-                </SharedProvider>
-            </PurchaseProvider>
+            <ThemeProvider theme={theme}>
+                <PurchaseProvider>
+                    <SharedProvider>
+                        <App {...props} />
+                    </SharedProvider>
+                </PurchaseProvider>
+            </ThemeProvider>
         );
     },
     // progress: {

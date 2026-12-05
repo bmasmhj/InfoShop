@@ -31,7 +31,7 @@ export default function PurchaseAppBar({setOpenPayment, selectedVendor, disable=
                             startIcon={<ArrowBackIosNewIcon />}
                             sx={{ mr: "1rem" }}
                         >
-                            BACK
+                            Back
                         </Button>
                     </Link>
 
@@ -44,7 +44,7 @@ export default function PurchaseAppBar({setOpenPayment, selectedVendor, disable=
                         onClick={() => setOpenPayment(true)}
                         disabled={cartState.length === 0 || !selectedVendor || disable}
                     >
-                        PAYMENTS
+                        Payments
                     </Button>
                 </Toolbar>
             </AppBar>

@@ -207,7 +207,7 @@ export default function Expense({ expenses, stores }) {
                         fullWidth
                         color="success"
                     >
-                        ADD EXPENSE
+                        Add Expense
                     </Button>
                 </Grid>
             </Grid>

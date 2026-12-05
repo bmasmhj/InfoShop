@@ -299,7 +299,7 @@ export default function EmployeeDialog({
                         type="submit"
                         disabled={employeeForm.name == '' && loading}
                     >
-                        {employee?'UPDATE EMPLOYEE':'ADD EMPLOYEE'}
+                        {employee?'Update Employee':'Add Employee'}
                     </Button>
                 </DialogActions>
             </Dialog>

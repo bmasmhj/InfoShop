@@ -166,7 +166,7 @@ const MailSetting = ({ handleSubmit, settingFormData, handleChange, setSettingFo
                             color="success"
                             fullWidth
                         >
-                            UPDATE
+                            Update
                         </Button>
                     </Grid>
                         </Paper>

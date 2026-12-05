@@ -174,7 +174,7 @@ export default function CashCheckoutDialog({ disabled }) {
                 disabled={disabled}
                 fullWidth
             >
-                {reactiveFinalTotal < 0 ? `REFUND ${formatCurrency(Math.abs(reactiveFinalTotal))}` : `CASH ${formatCurrency(reactiveFinalTotal)}`}
+                {reactiveFinalTotal < 0 ? `Refund ${formatCurrency(Math.abs(reactiveFinalTotal))}` : `Cash ${formatCurrency(reactiveFinalTotal)}`}
             </Button>
             <Dialog
                 fullWidth={true}
@@ -346,7 +346,7 @@ export default function CashCheckoutDialog({ disabled }) {
 
                         }
                     >
-                        {loading ? 'Loading...' : cartTotal < 0 ? 'REFUND' : 'PAY'}
+                        {loading ? 'Loading...' : cartTotal < 0 ? 'Refund' : 'Pay'}
                     </Button>
                 </DialogActions>
             </Dialog>

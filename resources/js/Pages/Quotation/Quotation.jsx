@@ -181,7 +181,7 @@ export default function Quotation({ quotations }) {
                         fullWidth
                         color="success"
                     >
-                        QUOTATION
+                        Quotation
                     </Button>
                 </Grid>
             </Grid>
