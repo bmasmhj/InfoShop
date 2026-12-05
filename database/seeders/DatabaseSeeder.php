@@ -14,6 +14,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Demo seeders insert fixed rows and are not idempotent; refuse to run on a populated database.
+        if (User::query()->exists() || Store::query()->exists()) {
+            $this->command->warn('Database already has users/stores — skipping demo seed.');
+            $this->command->warn('To reset and reseed (DELETES ALL DATA): php artisan migrate:fresh --seed');
+            return;
+        }
+
         // Reset Spatie permission cache before seeding so stale data doesn't interfere
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
