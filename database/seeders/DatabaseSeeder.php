@@ -94,7 +94,17 @@ class DatabaseSeeder extends Seeder
             SettingSeeder::class,   // App settings
         ]);
 
+        // Mark the app as installed so /install doesn't take over a seeded database
+        \Illuminate\Support\Facades\DB::table('settings')->updateOrInsert(
+            ['meta_key' => 'installed_at'],
+            ['meta_value' => now()->toDateTimeString()]
+        );
+
         // ── Demo data ─────────────────────────────────────────────────────────
+        // Models using the Userstamps trait set created_by from Auth::id(),
+        // so act as the super admin while seeding demo records.
+        \Illuminate\Support\Facades\Auth::setUser($superAdmin);
+
         $this->call([
             CollectionSeeder::class,
             ChargeSeeder::class,
