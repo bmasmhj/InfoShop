@@ -1,0 +1,1 @@
+import{gt as e,i as t,ut as n}from"./app-D4_Y8zQL.js";import{o as r}from"./setRef-CF8rwudX.js";var i=e(n(),1);t();var a=i.createContext(void 0),o=()=>i.useContext(a)??!1;function s(e,t=166){let n;function r(...r){clearTimeout(n),n=setTimeout(()=>{e.apply(this,r)},t)}return r.clear=()=>{clearTimeout(n)},r}var c=s,l=r;export{o as i,c as n,s as r,l as t};

@@ -1,0 +1,1 @@
+var e=`/build/assets/infoshop-BIt3gxxg.png`;export{e as t};

@@ -1,0 +1,1 @@
+import{a as e}from"./useReducedMotion-BCJQHLoC.js";var t=e;export{t};
