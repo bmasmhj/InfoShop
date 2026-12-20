@@ -7,18 +7,21 @@ import {
     IconButton,
     TextField,
     Grid,
-    Divider,
-    Table, TableBody, TableRow, TableCell,
+    Box,
+    Typography,
     FormControlLabel,
     Checkbox,
+    ToggleButton,
+    ToggleButtonGroup,
 } from "@mui/material";
 import PrintReceiptModal from "@/Components/PrintReceiptModal";
+import { DiscountField, ResultLine, TotalSummary, useCheckoutDiscount, useRoundMoney } from "@/Components/CheckoutParts";
 
-import PercentIcon from '@mui/icons-material/Percent';
 import PaymentsIcon from '@mui/icons-material/Payments';
-import CreditCardIcon from '@mui/icons-material/CreditCard';
-import PauseCircleOutlinedIcon from '@mui/icons-material/PauseCircleOutlined';
-import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+import ReceiptLongIcon from '@mui/icons-material/ReceiptLong';
+import QrCode2Icon from '@mui/icons-material/QrCode2';
+import ScheduleIcon from '@mui/icons-material/Schedule';
+import CallSplitIcon from '@mui/icons-material/CallSplit';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCreditCard } from "@fortawesome/free-solid-svg-icons";
 import InputAdornment from "@mui/material/InputAdornment";
@@ -27,7 +30,7 @@ import axios from "axios";
 import Swal from "sweetalert2";
 import { usePage } from "@inertiajs/react";
 import { X } from "lucide-react";
-import React, { useState, useEffect, useContext, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCurrencyFormatter, toNumeric } from "@/lib/currencyFormatter";
 import { useCurrencyStore } from "@/stores/currencyStore";
 
@@ -41,7 +44,7 @@ export default function PaymentsCheckoutDialog({
 }) {
     const formatCurrency = useCurrencyFormatter();
     const currencySymbol = useCurrencyStore((state) => state.settings.currency_symbol);
-    const { cartState, cartTotal, emptyCart, totalProfit, charges, totalChargeAmount, finalTotal, discount, setDiscount: setContextDiscount, calculateChargesWithDiscount } = useCart();
+    const { cartState, cartTotal, emptyCart, totalProfit, charges, totalChargeAmount, discount, setDiscount: setContextDiscount, calculateChargesWithDiscount } = useCart();
     const return_sale = usePage().props.return_sale;
     const return_sale_id = usePage().props.sale_id;
     const edit_sale = usePage().props.edit_sale;
@@ -54,75 +57,72 @@ export default function PaymentsCheckoutDialog({
     const autoOpenPrintSetting = usePage().props.settings?.auto_open_print_dialog ?? '1';
     const [openPrintDialog, setOpenPrintDialog] = useState(autoOpenPrintSetting === '1');
 
-    const [amount, setAmount] = useState((finalTotal - discount))
-    const [payments, setPayments] = useState([])
-    const [amountReceived, setAmountReceived] = useState(0)
+    const [method, setMethod] = useState('Cash') // 'Cash' | 'FonePay' | 'Card' | 'Cheque' | 'Credit' | 'Split'
+    const [cashInput, setCashInput] = useState(null) // null: untouched, so it follows the total
+    const [splitInputs, setSplitInputs] = useState({}) // { Cash: '100', Card: '252' }
     const [recalculatedCharges, setRecalculatedCharges] = useState(totalChargeAmount)
+    const discountForm = useCheckoutDiscount(cartTotal, setContextDiscount);
+    const roundMoney = useRoundMoney();
 
-    // Calculate reactive final total with discount
-    const reactiveFinalTotal = (cartTotal - discount) + recalculatedCharges;
+    const isRefund = cartTotal < 0;
+    const sign = isRefund ? -1 : 1; // refunds are stored as negative amounts
 
-    // Initialize recalculated charges when charges/cartTotal/discount change
+    const reactiveFinalTotal = roundMoney((cartTotal - discount) + recalculatedCharges);
+    const amountDue = roundMoney(sign * reactiveFinalTotal); // always shown as a positive number
+
+    // Cash handed over is only asked for on a sale; refunds and purchases use the exact amount
+    const asksForCash = is_sale && !isRefund && method === 'Cash';
+    const cashReceived = cashInput === null ? amountDue : roundMoney(cashInput);
+    const change = roundMoney(cashReceived - amountDue);
+
+    const splitTotal = roundMoney(Object.values(splitInputs).reduce((sum, value) => sum + (parseFloat(value) || 0), 0));
+    const splitRemaining = roundMoney(amountDue - splitTotal);
+    const splitHasNegative = Object.values(splitInputs).some((value) => parseFloat(value) < 0);
+
     useEffect(() => {
-        const initialCharges = calculateChargesWithDiscount(discount);
-        setRecalculatedCharges(initialCharges);
-        setAmount((cartTotal - discount) + initialCharges);
+        setRecalculatedCharges(calculateChargesWithDiscount(discount));
     }, [charges, cartTotal, discount]);
 
-    const [anchorEl, setAnchorEl] = React.useState(null);
-    const openPayment = Boolean(anchorEl);
-    const handlePaymentClick = (event) => {
-        setAnchorEl(event.currentTarget);
-    };
-    const handlePaymentClose = () => {
-        setAnchorEl(null);
-    };
-
-    const handleDiscountChange = (event) => {
-        const inputDiscount = event.target.value;
-        const newDiscount =
-            inputDiscount !== "" ? parseFloat(inputDiscount) : 0;
-        setContextDiscount(newDiscount);
-
-        const recalculatedChargeAmount = calculateChargesWithDiscount(newDiscount);
-        setRecalculatedCharges(recalculatedChargeAmount);
+    const resetForm = () => {
+        setMethod('Cash');
+        setCashInput(null);
+        setSplitInputs({});
+        discountForm.reset();
     };
 
     const handleClose = () => {
-        setPayments([])
-        setAmountReceived(0)
-        setContextDiscount(0)
+        resetForm();
         setOpen(false);
     };
 
     useEffect(() => {
         if (open) {
-            setContextDiscount(0);
+            resetForm();
         }
     }, [open])
 
-    useEffect(() => {
-        const initialAmount = (cartTotal - discount) + recalculatedCharges;
-        setAmount(initialAmount);
-        setAmountReceived(payments.reduce((sum, payment) => sum + payment.amount, 0));
-    }, [])
-
-    useEffect(() => {
-        setAmountReceived(payments.reduce((sum, payment) => sum + payment.amount, 0));
-    }, [payments])
+    // Payments in the format the server stores: [{ payment_method, amount }]
+    const buildPayments = () => {
+        if (method === 'Split') {
+            return Object.entries(splitInputs)
+                .map(([payment_method, value]) => ({ payment_method, amount: roundMoney(sign * (parseFloat(value) || 0)) }))
+                .filter((payment) => payment.amount !== 0);
+        }
+        return amountDue === 0 ? [] : [{ payment_method: method, amount: reactiveFinalTotal }];
+    };
 
     const handleSubmit = (event) => {
         event.preventDefault();
 
-        if (loading) return;
+        if (!canSubmit) return;
         setLoading(true);
 
         const submittedFormData = new FormData(event.currentTarget);
         let formJson = Object.fromEntries(submittedFormData.entries());
 
         // Sanitize numeric fields
-        formJson.discount = toNumeric(formJson.discount);
-        formJson.net_total = toNumeric(reactiveFinalTotal);
+        formJson.discount = discount; // always the money value, also when entered as a percentage
+        formJson.net_total = reactiveFinalTotal;
 
         formJson.cartItems = cartState.map(item => ({
             ...item,
@@ -135,10 +135,14 @@ export default function PaymentsCheckoutDialog({
             rate_value: toNumeric(c.rate_value)
         }));
         formJson.contact_id = selectedContact.id;
-        formJson.payments = payments.map(p => ({
-            ...p,
-            amount: toNumeric(p.amount)
-        }));
+        if (is_sale && method === 'Cash') {
+            // Full cash payment: keep the cash handed over, so the receipt can show the change
+            formJson.payment_method = 'Cash';
+            formJson.amount_received = asksForCash ? cashReceived : reactiveFinalTotal;
+            formJson.change_amount = asksForCash ? change : 0;
+        } else {
+            formJson.payments = buildPayments();
+        }
         formJson = { ...formJson, ...formData } //Form data from the POS / Purchase form
         formJson.profit_amount = totalProfit - discount
 
@@ -161,8 +165,7 @@ export default function PaymentsCheckoutDialog({
                     timerProgressBar: true,
                 });
                 emptyCart(); //Clear the cart from the Context API
-                setContextDiscount(0);
-                setPayments([])
+                resetForm();
                 if (!is_sale) {
                     router.visit("/purchases");
                 } else {
@@ -183,10 +186,10 @@ export default function PaymentsCheckoutDialog({
                 setOpen(false)
             })
             .catch((error) => {
-                const errorMessages = JSON.stringify(error.response, Object.getOwnPropertyNames(error));
+                const data = error.response?.data;
                 Swal.fire({
                     title: "Failed!",
-                    text: errorMessages,
+                    text: data?.error || data?.message || 'Could not save. Please check your connection and try again.',
                     icon: "error",
                     showConfirmButton: true,
                 });
@@ -196,40 +199,52 @@ export default function PaymentsCheckoutDialog({
             });
     };
 
-    // Function to handle the addition of a payment
-    const addPayment = (paymentMethod) => {
-        const netTotal = (cartTotal - discount) + recalculatedCharges;
-        const balance = amountReceived + parseFloat(amount)
-        if (netTotal < balance) {
-            alert('Payment cannot be exceeded the total amount')
+    const noAccount = !selectedContact?.id || Number(selectedContact.id) === 1; // Guest has no account
+    const methods = [
+        { value: 'Cash', label: 'Cash', sentence: 'in cash', icon: <PaymentsIcon /> },
+        { value: 'FonePay', label: 'FonePay', sentence: 'by FonePay', icon: <QrCode2Icon /> },
+        { value: 'Card', label: 'Card', sentence: 'by card', icon: <FontAwesomeIcon icon={faCreditCard} size="lg" /> },
+        { value: 'Cheque', label: 'Cheque', sentence: 'by cheque', icon: <ReceiptLongIcon /> },
+        { value: 'Credit', label: isRefund ? 'To account' : 'Pay later', icon: <ScheduleIcon />, disabled: noAccount },
+    ];
+    const selectedMethod = methods.find((m) => m.value === method);
+
+    let result;
+    if (method === 'Split') {
+        if (splitRemaining > 0) {
+            result = { label: isRefund ? 'Left to refund' : 'Left to pay', value: formatCurrency(splitRemaining), tone: 'error' };
+        } else if (splitRemaining < 0) {
+            result = { label: 'Too much entered, reduce by', value: formatCurrency(-splitRemaining), tone: 'error' };
+        } else {
+            result = { label: 'Full amount covered', tone: 'success' };
         }
-        else if (amount) {
-            const newPayment = { payment_method: paymentMethod, amount: parseFloat(amount) };
-            setPayments([...payments, newPayment]);
-            const newBalance = netTotal - balance;
-            setAmount(newBalance > 0 ? newBalance : 0);
-        }
-        handlePaymentClose()
-    };
-
-
-    // Function to remove a payment
-    const deletePayment = (index) => {
-        const newPayments = payments.filter((_, i) => i !== index);
-        setPayments(newPayments);
-    };
-
-    const discountPercentage = () => {
-        if (discount < 0 || discount > 100) {
-            alert("Discount must be between 0 and 100");
-            return;
-        }
-        const discountAmount = (cartTotal * discount) / 100;
-        setContextDiscount(discountAmount);
-
-        const recalculatedChargeAmount = calculateChargesWithDiscount(discountAmount);
-        setRecalculatedCharges(recalculatedChargeAmount);
+    } else if (asksForCash) {
+        result = change < 0
+            ? { label: 'Customer still owes', value: formatCurrency(-change), tone: 'error' }
+            : { label: 'Change to give back', value: formatCurrency(change), tone: 'success' };
+    } else if (method === 'Credit') {
+        result = {
+            label: isRefund
+                ? "Will be added to the customer's account"
+                : is_sale ? 'Customer will owe you' : 'You will owe the supplier',
+            value: formatCurrency(amountDue),
+            tone: 'success',
+        };
+    } else {
+        result = {
+            label: `${isRefund ? 'Refund' : is_sale ? 'Customer pays' : 'You pay'} ${selectedMethod.sentence}`,
+            value: formatCurrency(amountDue),
+            tone: 'success',
+        };
     }
+
+    const canSubmit = !loading && !discountForm.error && (
+        method === 'Split' ? splitRemaining === 0 && !splitHasNegative
+            : asksForCash ? change >= 0
+                : true
+    );
+
+    const submitLabel = !is_sale ? 'Complete Purchase' : isRefund ? 'Complete Refund' : 'Complete Sale';
 
     return (
         <>
@@ -247,7 +262,7 @@ export default function PaymentsCheckoutDialog({
                     }
                 }}
             >
-                <DialogTitle id="alert-dialog-title">ADD PAYMENTS</DialogTitle>
+                <DialogTitle id="alert-dialog-title">{isRefund ? 'Refund' : 'Payment'}</DialogTitle>
                 <IconButton
                     aria-label="close"
                     onClick={handleClose}
@@ -261,192 +276,128 @@ export default function PaymentsCheckoutDialog({
                     <X size={26} />
                 </IconButton>
                 <DialogContent>
-                    <Grid container spacing={2} sx={{ alignItems: 'center' }}>
-                        <Grid size={{ xs: 12, sm: 6 }}>
+                    <TotalSummary
+                        cartTotal={cartTotal}
+                        discount={discount}
+                        discountLabel={discountForm.label}
+                        charges={recalculatedCharges}
+                        total={reactiveFinalTotal}
+                    />
+
+                    <DiscountField discountForm={discountForm} />
+
+                    <Typography id="payment-method-label" sx={{ fontWeight: 600, mb: 1 }}>
+                        {isRefund ? 'How are you refunding?' : is_sale ? 'How is the customer paying?' : 'How are you paying?'}
+                    </Typography>
+                    <ToggleButtonGroup
+                        exclusive
+                        fullWidth
+                        color="primary"
+                        value={method}
+                        onChange={(event, value) => value && setMethod(value)}
+                        aria-labelledby="payment-method-label"
+                        sx={{
+                            display: 'grid',
+                            gridTemplateColumns: { xs: 'repeat(3, 1fr)', sm: 'repeat(6, 1fr)' },
+                            gap: 1,
+                            '& .MuiToggleButton-root': {
+                                m: 0,
+                                border: '1px solid rgba(15, 23, 42, 0.15)',
+                                borderRadius: '10px',
+                                '&.Mui-selected': { borderColor: 'primary.main' },
+                            },
+                        }}
+                    >
+                        {[...methods, { value: 'Split', label: 'Split', icon: <CallSplitIcon /> }].map((m) => (
+                            <ToggleButton
+                                key={m.value}
+                                value={m.value}
+                                disabled={m.disabled}
+                                sx={{ flexDirection: 'column', gap: 0.5, py: 1.25, px: 0.5, lineHeight: 1.2 }}
+                            >
+                                <Box sx={{ height: 24, display: 'flex', alignItems: 'center' }}>{m.icon}</Box>
+                                {m.label}
+                            </ToggleButton>
+                        ))}
+                    </ToggleButtonGroup>
+                    {noAccount && (
+                        <Typography sx={{ fontSize: 13, color: 'text.secondary', mt: 0.75 }}>
+                            {isRefund
+                                ? 'To refund to an account, choose a customer other than Guest first.'
+                                : 'To let someone pay later, choose a customer other than Guest first.'}
+                        </Typography>
+                    )}
+
+                    {asksForCash && (
+                        <Box sx={{ mt: 2.5 }}>
+                            <Typography component="label" htmlFor="txtCashReceived" sx={{ display: 'block', fontWeight: 600, mb: 1 }}>
+                                Cash received from customer
+                            </Typography>
                             <TextField
+                                id="txtCashReceived"
+                                autoFocus
                                 fullWidth
                                 type="number"
-                                name="discount"
-                                label="Discount"
-                                variant="outlined"
-                                value={discount}
-                                onChange={handleDiscountChange}
-                                onFocus={(event) => {
-                                    event.target.select();
-                                }}
+                                placeholder="0"
+                                value={cashInput === null ? String(amountDue) : cashInput}
+                                onChange={(event) => setCashInput(event.target.value)}
+                                onFocus={(event) => event.target.select()}
+                                sx={{ input: { fontSize: '1.5rem', fontWeight: 600 } }}
                                 slotProps={{
-                                    inputLabel: {
-                                        shrink: true,
-                                    },
+                                    htmlInput: { min: 0, step: 'any' },
                                     input: {
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                {currencySymbol}
-                                            </InputAdornment>
-                                        ),
-                                        endAdornment: (
-                                            <InputAdornment position="start">
-                                                <IconButton color="primary" onClick={discountPercentage}>
-                                                    <PercentIcon fontSize="small"></PercentIcon>
-                                                </IconButton>
-                                            </InputAdornment>
-                                        ),
+                                        startAdornment: <InputAdornment position="start">{currencySymbol}</InputAdornment>,
                                     },
                                 }}
                             />
-                        </Grid>
+                        </Box>
+                    )}
 
-                        <Grid size={{ xs: 12, sm: 6 }}>
-                            <TextField
-                                size="large"
-                                fullWidth
-                                name="net_total"
-                                label="Total"
-                                variant="outlined"
-                                sx={{
-                                    input: { fontWeight: 'bold' },
-                                    '& .MuiOutlinedInput-root': {
-                                        backgroundColor: 'rgba(25, 118, 210, 0.08)'
-                                    }
-                                }}
-                                value={String(formatCurrency(reactiveFinalTotal, false)) || '0'}
-                                onFocus={(event) => {
-                                    event.target.select();
-                                }}
-                                slotProps={{
-                                    inputLabel: {
-                                        shrink: true,
-                                    },
-                                    input: {
-                                        startAdornment: (
-                                            <InputAdornment position="start">
-                                                {currencySymbol}
-                                            </InputAdornment>
-                                        ),
-                                        readOnly: true,
-                                    },
-                                }}
-                            />
-                        </Grid>
-
-                        <Grid container size={12} sx={{ flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
-                            <Grid size={12} sx={{ mt: '1rem' }}>
-                                <TextField
-                                    autoFocus
-                                    fullWidth
-                                    type="number"
-                                    name="amount"
-                                    label="Amount"
-                                    variant="outlined"
-                                    value={amount}
-                                    onChange={(e) => setAmount(e.target.value)}
-                                    onFocus={(event) => {
-                                        event.target.select();
-                                    }}
-                                    sx={{ input: { fontSize: '1.4rem' } }}
-                                    slotProps={{
-                                        inputLabel: {
-                                            shrink: true,
-                                        },
-                                        input: {
-                                            startAdornment: (
-                                                <InputAdornment position="start">
-                                                    {currencySymbol}
-                                                </InputAdornment>
-                                            ),
-                                        },
-                                    }}
-                                />
-                            </Grid>
-
-                            <Grid size={12} spacing={1} container sx={{ justifyContent: 'center' }}>
-                                <Grid size={{xs:6,sm:4}}>
-                                    <Button
-                                    fullWidth
-                                        component="label"
-                                        role={undefined}
-                                        variant="contained"
-                                        startIcon={<PaymentsIcon />}
-                                        onClick={() => addPayment('Cash')}
-                                        color="success"
-                                    >
-                                        Cash
-                                    </Button>
-                                </Grid>
-                                {selectedContact?.id !== 1 && (
-                                    <Grid size={{xs:6,sm:4}}>
-                                        <Button
+                    {method === 'Split' && (
+                        <Box sx={{ mt: 2.5 }}>
+                            <Typography sx={{ fontWeight: 600, mb: 1 }}>Enter the amount for each</Typography>
+                            {methods.filter((m) => !m.disabled).map((m) => (
+                                <Box key={m.value} sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1 }}>
+                                    <Typography component="label" htmlFor={`txtSplit${m.value}`} sx={{ width: 90, flexShrink: 0 }}>
+                                        {m.label}
+                                    </Typography>
+                                    <TextField
+                                        id={`txtSplit${m.value}`}
                                         fullWidth
-                                            component="label"
-                                            role={undefined}
-                                            variant="contained"
-                                            startIcon={<PauseCircleOutlinedIcon />}
-                                            onClick={() => addPayment('Credit')}
-                                            color="error"
-                                        >
-                                            Credit
-                                        </Button>
-                                    </Grid>
-                                )}
-                                <Grid size={{xs:6,sm:4}}>
+                                        size="small"
+                                        type="number"
+                                        placeholder="0"
+                                        value={splitInputs[m.value] ?? ''}
+                                        onChange={(event) => setSplitInputs({ ...splitInputs, [m.value]: event.target.value })}
+                                        onFocus={(event) => event.target.select()}
+                                        error={parseFloat(splitInputs[m.value]) < 0}
+                                        slotProps={{
+                                            htmlInput: { min: 0, step: 'any' },
+                                            input: {
+                                                startAdornment: <InputAdornment position="start">{currencySymbol}</InputAdornment>,
+                                            },
+                                        }}
+                                    />
                                     <Button
-                                    fullWidth
-                                        component="label"
-                                        role={undefined}
-                                        variant="contained"
-                                        startIcon={<CreditCardIcon />}
-                                        onClick={() => addPayment('Cheque')}
+                                        size="small"
+                                        sx={{ flexShrink: 0 }}
+                                        disabled={splitRemaining <= 0}
+                                        onClick={() => setSplitInputs({
+                                            ...splitInputs,
+                                            [m.value]: String(roundMoney((parseFloat(splitInputs[m.value]) || 0) + splitRemaining)),
+                                        })}
                                     >
-                                        Cheque
+                                        Add rest
                                     </Button>
-                                </Grid>
-                                <Grid size={{xs:6,sm:4}}>
-                                    <Button
-                                    fullWidth
-                                        component="label"
-                                        role={undefined}
-                                        variant="contained"
-                                        startIcon={<FontAwesomeIcon icon={faCreditCard} size={"2xl"} />}
-                                        onClick={() => addPayment('Card')}
-                                    >
-                                        Card
-                                    </Button>
-                                </Grid>
-                            </Grid>
-                        </Grid>
-                    </Grid>
-
-                    <Divider sx={{ py: '0.5rem' }}></Divider>
-
-                    <Table sx={{ width: '100%', bgcolor: 'background.paper' }}>
-                        <TableBody>
-                            {payments.map((payment, index) => (
-                                <TableRow key={index}>
-                                    {/* Display Payment Method Icon */}
-                                    <TableCell sx={{ padding: '5px 16px' }}>
-                                        {payment.payment_method === 'Cash' && <PaymentsIcon />}
-                                        {payment.payment_method === 'Cheque' && <CreditCardIcon />}
-                                        {payment.payment_method === 'Credit' && <PauseCircleOutlinedIcon />}
-                                        <span className="ml-2"><strong>{payment.payment_method}</strong></span>
-                                    </TableCell>
-
-                                    {/* Display Payment Amount */}
-                                    <TableCell align="right">
-                                        <strong>{formatCurrency(payment.amount)}</strong>
-                                    </TableCell>
-
-                                    {/* Action Button to delete payment */}
-                                    <TableCell align="center">
-                                        <IconButton edge="end" color="error" onClick={() => deletePayment(index)}>
-                                            <HighlightOffIcon />
-                                        </IconButton>
-                                    </TableCell>
-                                </TableRow>
+                                </Box>
                             ))}
-                        </TableBody>
-                    </Table>
+                        </Box>
+                    )}
 
-                    <Grid container size={12} sx={{ mt: "1rem", mb: "1rem" }}>
+                    <ResultLine {...result} />
+
+                    {is_sale && (
+                    <Grid container size={12} sx={{ mt: 1 }}>
                         <FormControlLabel
                             control={
                                 <Checkbox
@@ -455,14 +406,15 @@ export default function PaymentsCheckoutDialog({
                                     name="open_print_dialog"
                                 />
                             }
-                            label="Open Print Dialog"
+                            label="Print receipt after payment"
                         />
                     </Grid>
+                    )}
 
                     <TextField
                         fullWidth
                         variant="outlined"
-                        label={"Note"}
+                        label="Note (optional)"
                         name="note"
                         multiline
                         sx={{ mt: "1rem" }}
@@ -473,11 +425,11 @@ export default function PaymentsCheckoutDialog({
                     <Button
                         variant="contained"
                         fullWidth
-                        sx={{ paddingY: "15px", fontSize: "1.5rem" }}
+                        sx={{ paddingY: "14px", fontSize: "1.15rem" }}
                         type="submit"
-                        disabled={amountReceived - ((cartTotal - discount) + recalculatedCharges) < 0 || loading || amountReceived > ((cartTotal - discount) + recalculatedCharges)}
+                        disabled={!canSubmit}
                     >
-                        {loading ? 'Loading...' : 'Pay'}
+                        {loading ? 'Saving...' : submitLabel}
                     </Button>
                 </DialogActions>
             </Dialog>

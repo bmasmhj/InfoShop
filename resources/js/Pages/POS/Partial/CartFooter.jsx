@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import Button from "@mui/material/Button";
 import BackHandIcon from "@mui/icons-material/BackHand";
 import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
-import AddCardIcon from "@mui/icons-material/AddCard";
+import PaymentsIcon from "@mui/icons-material/Payments";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import ReceiptIcon from '@mui/icons-material/Receipt';
 import Grid from "@mui/material/Grid";
@@ -18,11 +18,11 @@ import { styled, alpha } from '@mui/material/styles';
 import { useSales as useCart } from "@/Context/SalesContext";
 import { SharedContext } from "@/Context/SharedContext";
 import { usePage, Link } from "@inertiajs/react";
+import { useCurrencyFormatter } from "@/lib/currencyFormatter";
 
 import HeldItemsModal from "./HeldItemsModal";
 import PaymentsCheckoutDialog from "@/Components/PaymentsCheckoutDialog";
 import QuotationDialog from "./QuotationDialog";
-import CashCheckoutDialog from "./CashCheckoutDialog";
 import SaleTemplateDialog from "../SaleTemplate/SaleTemplateDialog";
 
 import Swal from "sweetalert2";
@@ -77,7 +77,8 @@ export default function CartFooter() {
     const return_sale = usePage().props.return_sale;
     const edit_sale = usePage().props.edit_sale;
 
-    const { cartState, holdCart, emptyCart } = useCart();
+    const { cartState, holdCart, emptyCart, finalTotal } = useCart();
+    const formatCurrency = useCurrencyFormatter();
     const { selectedCustomer, saleDate, saleTime } = useContext(SharedContext);
     const [heldModalOpen, setHeldModalOpen] = useState(false);
     const [paymentsModalOpen, setPaymentsModalOpen] = useState(false);
@@ -131,7 +132,7 @@ export default function CartFooter() {
                 size={12}
             >
                 {!isMobile && (
-                    <Grid size={{ xs: 6, sm: 3 }}>
+                    <Grid size={{ xs: 6, sm: 6 }}>
                         <Button
                             variant="contained"
                             color="error"
@@ -148,7 +149,7 @@ export default function CartFooter() {
                     </Grid>
                 )}
 
-                <Grid size={{ xs: 12, sm: 3 }}>
+                <Grid size={{ xs: 12, sm: 6 }}>
                     <Button
                         id="demo-customized-button"
                         aria-controls={open ? 'demo-customized-menu' : undefined}
@@ -189,17 +190,6 @@ export default function CartFooter() {
                                     <DeleteForeverIcon />
                                     EMPTY
                                 </MenuItem>
-                                <MenuItem
-                                    disableRipple
-                                    disabled={cartState.length === 0}
-                                    onClick={() => {
-                                        setPaymentsModalOpen(true);
-                                        handleClose();
-                                    }}
-                                >
-                                    <AddCardIcon />
-                                    PAYMENT
-                                </MenuItem>
                             </div>
                         ) : null}
 
@@ -233,31 +223,21 @@ export default function CartFooter() {
                     </StyledMenu>
                 </Grid>
 
-                {/* Show only for desktop, hide it for mobile */}
-                {!isMobile && (
-                    <Grid size={{ xs: 6, sm: 6 }}>
-                        <Button
-                            variant="contained"
-                            endIcon={<AddCardIcon />}
-                            disabled={
-                                cartState.length === 0 || selectedCustomer === null || !saleDate
-                            }
-                            onClick={() => setPaymentsModalOpen(true)}
-                            size="large"
-                            fullWidth
-                        >
-                            Payments
-                        </Button>
-                    </Grid>
-                )}
             </Grid>
 
             <Grid container sx={{ mt: 1 }}>
-                <CashCheckoutDialog
-                    disabled={
-                        cartState.length === 0 || selectedCustomer === null || !saleDate
-                    }
-                />
+                <Button
+                    variant="contained"
+                    color={finalTotal < 0 ? "error" : "success"}
+                    size="large"
+                    fullWidth
+                    startIcon={<PaymentsIcon />}
+                    disabled={cartState.length === 0 || selectedCustomer === null || !saleDate}
+                    onClick={() => setPaymentsModalOpen(true)}
+                    sx={{ paddingY: "15px", fontSize: "1.15rem" }}
+                >
+                    {finalTotal < 0 ? 'Refund' : 'Pay'} {formatCurrency(Math.abs(finalTotal))}
+                </Button>
             </Grid>
 
             <HeldItemsModal
