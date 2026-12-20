@@ -183,6 +183,7 @@ export default function AddPaymentDialog({
                                     fullWidth
                                 >
                                     <MenuItem value={'Cash'}>Cash</MenuItem>
+                                    <MenuItem value={'FonePay'}>FonePay</MenuItem>
                                     <MenuItem value={'Cheque'}>Cheque</MenuItem>
                                     <MenuItem value={'Card'}>Card</MenuItem>
                                     <MenuItem value={'Bank'}>Bank</MenuItem>
