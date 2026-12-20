@@ -104,7 +104,7 @@ const SalesProvider = ({ children, cartType = 'sales_cart', defaultCharges = [] 
   const calculateChargeAmountWithDiscount = (charge, discountAmount = discount) => {
     // Use absolute value of cartTotal for calculation (handles negative returns correctly)
     const absCartTotal = Math.abs(cartTotal);
-    const discountedCartTotal = Math.max(absCartTotal - discountAmount, 0);
+    const discountedCartTotal = Math.max(absCartTotal - Math.abs(discountAmount), 0);
     if (charge.rate_type === 'percentage') {
       const amount = (discountedCartTotal * Number(charge.rate_value)) / 100;
       return amount;

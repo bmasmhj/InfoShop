@@ -43,8 +43,9 @@ const PurchaseProvider = ({ children }) => {
 
     const finalTotal = useMemo(() => cartTotal + totalChargeAmount, [cartTotal, totalChargeAmount]);
 
-    const calculateChargesWithDiscount = (discountAmount) => {
-        return charges.reduce((sum, charge) => sum + calculateChargeAmount(charge), 0) - discountAmount;
+    // Charges only: the checkout dialog subtracts the discount from the total itself
+    const calculateChargesWithDiscount = () => {
+        return charges.reduce((sum, charge) => sum + calculateChargeAmount(charge), 0);
     };
 
     return (
